@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量子科技 · 软件下载与更新</title>
+<meta name="description" content="量子科技软件下载与更新：最新版本、更新日志、使用说明。">
+<style>
+  :root{--bg:#0b1020;--card:#141b31;--card2:#1a2340;--text:#eef2ff;--muted:#9aa7c7;--accent:#4f8cff;--accent2:#7c5cff;--line:#263157;--ok:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2a5e 0%,var(--bg) 55%);color:var(--text);min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:19px}
+  nav{display:flex;gap:22px;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--text)}
+  .hero{padding:56px 0 34px;text-align:center}
+  .hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.2;letter-spacing:.5px}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);margin:16px auto 0;max-width:620px;line-height:1.7;font-size:16px}
+  .toolbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 8px}
+  .search{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;color:var(--text);font-size:15px;width:min(340px,86vw);outline:none}
+  .search:focus{border-color:var(--accent)}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer}
+  .chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+  section{padding:34px 0}
+  h2{font-size:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  .card .icon{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,#2b3a6e,#1c2650);display:flex;align-items:center;justify-content:center;font-size:26px}
+  .card h3{font-size:19px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .tag.new{color:var(--ok);border-color:#14532d}
+  .card p{color:var(--muted);line-height:1.65;font-size:14.5px;flex:1}
+  .meta{color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+  .btn:active{transform:scale(.99)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .log{display:flex;flex-direction:column;gap:0}
+  .log div{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap}
+  .log div:last-child{border-bottom:none}
+  .log .v{font-weight:700;min-width:110px}
+  .log .d{color:var(--muted);min-width:96px}
+  .log .t{color:var(--muted);line-height:1.6;flex:1;min-width:220px}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details:last-child{border-bottom:none}
+  summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details p{color:var(--muted);line-height:1.7;margin-top:10px;font-size:14.5px}
+  footer{padding:36px 0 46px;color:var(--muted);text-align:center;font-size:13.5px;line-height:1.8}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#1f2a4d;border:1px solid var(--line);color:var(--text);padding:14px 22px;border-radius:14px;font-size:14.5px;transition:transform .3s;max-width:88vw;text-align:center;z-index:9}
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><div class="mark">量</div>量子科技</div>
+    <nav>
+      <a href="#software">软件下载</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>软件下载与<span>更新</span></h1>
+    <p>这里提供量子科技软件的最新版本下载和更新记录。已购买的用户随时回来下载最新版即可，不用重复购买。</p>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="搜索软件…">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="mac">Mac</button>
+      <button class="chip" data-filter="windows">Windows</button>
+    </div>
+  </div>
+
+  <section id="software">
+    <h2>软件下载</h2>
+    <div class="grid" id="grid">
+      <article class="card" data-os="mac" data-name="downie 4 视频下载">
+        <div class="icon">⬇️</div>
+        <h3>Downie 4 视频下载工具</h3>
+        <div class="tags"><span class="tag">Mac</span><span class="tag new">最新版</span></div>
+        <p>复制链接一键下载视频，自动识别最高画质，支持批量下载，下载完成自动转成 MP4。</p>
+        <div class="meta"><span>版本：待填写</span><span>大小：待填写</span><span>更新：待填写</span></div>
+        <button class="btn" onclick="notReady()">下载最新版</button>
+      </article>
+    </div>
+    <div class="empty" id="empty">没有找到这个软件，换个关键词试试。更多软件陆续上架中。</div>
+  </section>
+
+  <section id="changelog">
+    <h2>更新日志</h2>
+    <div class="panel log">
+      <div><span class="v">网站上线</span><span class="d">2026-12-26</span><span class="t">量子科技软件下载与更新网站上线，最新版本和更新记录统一放在这里。</span></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <div class="panel">
+      <details><summary>更新版本还要重新付钱吗？</summary><p>不用。已购买的用户直接在本页下载最新版安装覆盖即可。</p></details>
+      <details><summary>下载后怎么安装？</summary><p>Mac 打开 dmg 把软件拖进「应用程序」；Windows 双击安装包按提示下一步。安装说明也会随安装包一起提供。</p></details>
+      <details><summary>遇到问题找谁？</summary><p>在购买的店铺里联系客服，说明软件名和版本号，我们会尽快处理。</p></details>
+    </div>
+  </section>
+
+  <footer>© 2026 量子科技 · 软件下载与更新<br>请从本页下载最新版本，避免使用来路不明的安装包。</footer>
+</div>
+<div class="toast" id="toast">安装包还没上传，上传后这里就能直接下载最新版。</div>
+<script>
+  const cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+  let filter='all',keyword='';
+  function render(){
+    let shown=0;
+    cards.forEach(c=>{
+      const ok=(filter==='all'||c.dataset.os===filter)&&c.dataset.name.includes(keyword);
+      c.style.display=ok?'':'none'; if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    ch.classList.add('active'); filter=ch.dataset.filter; render();
+  });
+  document.getElementById('search').oninput=e=>{keyword=e.target.value.trim().toLowerCase();render();};
+  let timer;
+  function notReady(){
+    const t=document.getElementById('toast'); t.classList.add('show');
+    clearTimeout(timer); timer=setTimeout(()=>t.classList.remove('show'),3200);
+  }
+</script>
+</body>
+</html>
